@@ -1,0 +1,435 @@
+import pygame
+import math
+import random
+import tkinter as tk
+from tkinter import messagebox
+
+
+def screen_size():
+    global size, width_1
+    size = int(input("Before we start, which screen size do you want to play with [1-3]?: "))
+    if size == 1:
+        width_1 = 500
+    elif size == 2:
+        width_1 = 750
+    elif size == 3:
+        width_1 = 900
+    else:
+        size = int(input("In integer form, which screen size do you want to play with [1-3]?: "))
+
+def level():
+    global level
+    level = int(input("Which level do you want to play [1-5]? (be careful, the levels become exponentially harder when going up - literally): "))
+    if level == 1:
+        l1_understanding = str(input("Please HOLD the arrow of intended future direction when desiring to change direction - understood? [y if yes, and n if no]: "))
+        if l1_understanding == "y":
+            print("Excellent!")
+        if l1_understanding == "n":
+            print("If you would like to turn to the right, HOLD the right arrow key instead of simply tapping.",
+                    "Therefore, when you would like to turn a certain direction, HOLD the arrow key of choice instead of tapping it."
+                      "If you do not understand, please contact the developer 'Roger Jagodzinski'. Thank you in advance.")
+        else:
+            print("Please enter either the character 'y' if yes, and 'n' if no")
+    if not level >=1 or not level <=5:
+        level = int(input("In integer form, which level do you want to play this game with [1-5]?: "))
+
+#Basic Colour Dataset
+black = [0,0,0]
+white = [255,255,255]
+red = [255,0,255]
+green = [0,255,0]
+blue = [0,0,255]
+yellow = [255,255,0]
+pink = [255,0,225]
+cyan = [0,255,255]
+
+def colours_choice():
+    global rgb_choice, new_set_fill, new_set_grid, same_grid, rgb_choice, hex_code_fill, hex_code_grid, same_grid_hex, d1, d2, d3, d1_grid, d2_grid, d3_grid, basic_set, colour, griddy
+    basic_set = input("Please enter 'True' or 'False' respectively if you would like to use our Basic Colour dataset: ")
+
+    if basic_set == 'True':
+        colour = input("Please enter your desired background colour: ")
+        colour = colour.lower()
+        if colour == "black":
+            colour = black
+        elif colour == "white":
+            colour = white
+        elif colour == "red":
+            colour = red
+        elif colour == "green":
+            colour = green
+        elif colour == "blue":
+            colour = blue
+        elif colour == "yellow":
+            colour = yellow
+        elif colour == "cyan":
+            colour = cyan
+        elif colour == "pink":
+            colour = pink
+            
+        griddy = input("Please enter your desired grid frame colour: ")
+        griddy = griddy.lower()
+        if griddy == "black":
+            griddy = black
+        elif griddy == "white":
+            griddy = white
+        elif griddy == "red":
+            griddy = red
+        elif griddy == "green":
+            griddy = green
+        elif griddy == "blue":
+            griddy = blue
+        elif griddy == "yellow":
+            griddy = yellow
+        elif griddy == "cyan":
+            griddy = cyan
+        elif griddy == "pink":
+            griddy = pink
+            
+    else:
+        new_set_fill = [0,0,0]
+        new_set_grid = [0,0,0]
+        rgb_choice = input("Enter 'True' or 'False' respectively if you would like to use RGB sequence over hexadecimal format: ")
+        
+        if rgb_choice == 'True':
+            for i in range(len(new_set_fill)):
+                new_set_fill[i] = int(input(f"Please enter the first/next digit of your RGB sequence for the background fill: "))
+                print(new_set_fill)
+                if not new_set_fill[i] <=255 or not new_set_fill[i] >=0:
+                    print("Please enter a digit in between 0 and 255")
+                    new_set_fill[i] = 0
+                    new_set_fill[i] = int(input(f"Please enter the first/next digit of your RGB sequence for the background fill: ")) 
+            print("Thank you")
+            same_grid = input("Please enter 'True' or 'False' respectively if you would like to use your new set for the grid frame as well: ")
+    
+            if same_grid == "False":
+                for i in range(len(new_set_grid)):
+                    new_set_grid[i] = int(input(f"Please enter the first/next digit of your RGB sequence for the background grid frame: "))
+                    print(new_set_grid)
+                    if not new_set_grid[i] <=255 or not new_set_grid[i] >=0:
+                        print("Please enter a digit in between 0 and 255")
+                        new_set_grid[i] = 0
+                        new_set_grid[i] = int(input(f"Please enter the first/next digit of your RGB sequence for the background grid: ")) 
+                print("Thank you")
+            else:
+                new_set_grid = new_set_fill
+        else:
+            hex_code_fill = input("Please enter your hexadecimal code for your desired colour for your fill (do not include hashtag): ")
+            d1 = int(hex_code_fill[0:2], 16)
+            d2 = int(hex_code_fill[2:4], 16)
+            d3 = int(hex_code_fill[4:6], 16)
+            same_grid_hex = input("Please enter 'True' or 'False' respectively if you would like to use your new set for the grid frame as well: ")
+            if same_grid_hex != 'True':
+                hex_code_grid = input("Please enter your hexadecimal code for your desired colour for your grid (do not include hashtag): ")
+                d1_grid = int(hex_code_grid[0:2], 16)
+                d2_grid = int(hex_code_grid[2:4], 16)
+                d3_grid = int(hex_code_grid[4:6], 16)
+            elif same_grid_hex == 'True':
+                hex_code_grid = hex_code_fill
+                d1_grid = int(hex_code_grid[0:2], 16)
+                d2_grid = int(hex_code_grid[2:4], 16)
+                d3_grid = int(hex_code_grid[4:6], 16)
+                
+screen_size()
+level()
+colours_choice()
+##class snake(object):
+##    body = []
+##    turns = {}
+##    def __init__(self, color, pos):
+##        self.color = color
+##        self.head = cube(pos)
+##        self.body.append(self.head)
+##        self.dirnx = 0
+##        self.dirny = 1
+## 
+##    def move(self):
+##        for event in pygame.event.get():
+##            if event.type == pygame.QUIT:
+##                pygame.quit()
+## 
+##            keys = pygame.key.get_pressed()
+## 
+##            for key in keys:
+##                if keys[pygame.K_LEFT]:
+##                    self.dirnx = -1
+##                    self.dirny = 0
+##                    self.turns[self.head.pos[:]] = [self.dirnx, self.dirny]
+## 
+##                elif keys[pygame.K_RIGHT]:
+##                    self.dirnx = 1
+##                    self.dirny = 0
+##                    self.turns[self.head.pos[:]] = [self.dirnx, self.dirny]
+## 
+##                elif keys[pygame.K_UP]:
+##                    self.dirnx = 0
+##                    self.dirny = -1
+##                    self.turns[self.head.pos[:]] = [self.dirnx, self.dirny]
+## 
+##                elif keys[pygame.K_DOWN]:
+##                    self.dirnx = 0
+##                    self.dirny = 1
+##                    self.turns[self.head.pos[:]] = [self.dirnx, self.dirny]
+## 
+##        for i, c in enumerate(self.body):
+##            p = c.pos[:]
+##            if p in self.turns:
+##                turn = self.turns[p]
+##                c.move(turn[0],turn[1])
+##                if i == len(self.body)-1:
+##                    self.turns.pop(p)
+##            else:
+##                if c.dirnx == -1 and c.pos[0] <= 0: c.pos = (c.rows-1, c.pos[1])
+##                elif c.dirnx == 1 and c.pos[0] >= c.rows-1: c.pos = (0,c.pos[1])
+##                elif c.dirny == 1 and c.pos[1] >= c.rows-1: c.pos = (c.pos[0], 0)
+##                elif c.dirny == -1 and c.pos[1] <= 0: c.pos = (c.pos[0],c.rows-1)
+##                else: c.move(c.dirnx,c.dirny)
+##       
+## 
+##    def reset(self, pos):
+##        self.head = cube(pos)
+##        self.body = []
+##        self.body.append(self.head)
+##        self.turns = {}
+##        self.dirnx = 0
+##        self.dirny = 1
+## 
+## 
+##    def addCube(self):
+##        tail = self.body[-1]
+##        dx, dy = tail.dirnx, tail.dirny
+## 
+##        if dx == 1 and dy == 0:
+##            self.body.append(cube((tail.pos[0]-1,tail.pos[1])))
+##        elif dx == -1 and dy == 0:
+##            self.body.append(cube((tail.pos[0]+1,tail.pos[1])))
+##        elif dx == 0 and dy == 1:
+##            self.body.append(cube((tail.pos[0],tail.pos[1]-1)))
+##        elif dx == 0 and dy == -1:
+##            self.body.append(cube((tail.pos[0],tail.pos[1]+1)))
+## 
+##        self.body[-1].dirnx = dx
+##        self.body[-1].dirny = dy
+##       
+## 
+##    def draw(self, surface):
+##        for i, c in enumerate(self.body):
+##            if i ==0:
+##                c.draw(surface, True)
+##            else:
+##                c.draw(surface)
+       
+class cube(object):
+    global width_1
+    width_ = width_1
+    rows = 20
+    def __init__(self,start,dirnx=1,dirny=0,color=(255,0,0)):
+        self.pos = start
+        self.dirnx = 1
+        self.dirny = 0
+        self.color = color
+
+  
+    def move(self, dirnx, dirny):
+        self.dirnx = dirnx
+        self.dirny = dirny
+        self.pos = (self.pos[0] + self.dirnx, self.pos[1] + self.dirny)
+ 
+    def draw(self, surface, eyes=False):
+        dis = self.width_ // self.rows
+        i = self.pos[0]
+        j = self.pos[1]
+ 
+        pygame.draw.rect(surface, self.color, (i*dis+1,j*dis+1, dis-2, dis-2))
+        if eyes:
+            centre = dis//2
+            radius = 3
+            circleMiddle = (i*dis + centre-radius, j*dis+8)
+            circleMiddle2 = (i*dis + dis -radius*2, j*dis+8)
+            pygame.draw.circle(surface, (0,0,0), circleMiddle, radius)
+            pygame.draw.circle(surface, (0,0,0), circleMiddle2, radius) 
+ 
+ 
+class snake(object):
+    body = []
+    turns = {}
+    def __init__(self, color, pos):
+        self.color = color
+        self.head = cube(pos)
+        self.body.append(self.head)
+        self.dirnx = 0
+        self.dirny = 1
+ 
+    def move(self):
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+ 
+            keys = pygame.key.get_pressed()
+ 
+            for key in keys:
+                if keys[pygame.K_LEFT]:
+                    self.dirnx = -1
+                    self.dirny = 0
+                    self.turns[self.head.pos[:]] = [self.dirnx, self.dirny]
+ 
+                elif keys[pygame.K_RIGHT]:
+                    self.dirnx = 1
+                    self.dirny = 0
+                    self.turns[self.head.pos[:]] = [self.dirnx, self.dirny]
+ 
+                elif keys[pygame.K_UP]:
+                    self.dirnx = 0
+                    self.dirny = -1
+                    self.turns[self.head.pos[:]] = [self.dirnx, self.dirny]
+ 
+                elif keys[pygame.K_DOWN]:
+                    self.dirnx = 0
+                    self.dirny = 1
+                    self.turns[self.head.pos[:]] = [self.dirnx, self.dirny]
+ 
+        for i, c in enumerate(self.body):
+            p = c.pos[:]
+            if p in self.turns:
+                turn = self.turns[p]
+                c.move(turn[0],turn[1])
+                if i == len(self.body)-1:
+                    self.turns.pop(p)
+            else:
+                if c.dirnx == -1 and c.pos[0] <= 0: c.pos = (c.rows-1, c.pos[1])
+                elif c.dirnx == 1 and c.pos[0] >= c.rows-1: c.pos = (0,c.pos[1])
+                elif c.dirny == 1 and c.pos[1] >= c.rows-1: c.pos = (c.pos[0], 0)
+                elif c.dirny == -1 and c.pos[1] <= 0: c.pos = (c.pos[0],c.rows-1)
+                else: c.move(c.dirnx,c.dirny)
+       
+ 
+    def reset(self, pos):
+        self.head = cube(pos)
+        self.body = []
+        self.body.append(self.head)
+        self.turns = {}
+        self.dirnx = 0
+        self.dirny = 1
+ 
+ 
+    def addCube(self):
+        tail = self.body[-1]
+        dx, dy = tail.dirnx, tail.dirny
+ 
+        if dx == 1 and dy == 0:
+            self.body.append(cube((tail.pos[0]-1,tail.pos[1])))
+        elif dx == -1 and dy == 0:
+            self.body.append(cube((tail.pos[0]+1,tail.pos[1])))
+        elif dx == 0 and dy == 1:
+            self.body.append(cube((tail.pos[0],tail.pos[1]-1)))
+        elif dx == 0 and dy == -1:
+            self.body.append(cube((tail.pos[0],tail.pos[1]+1)))
+ 
+        self.body[-1].dirnx = dx
+        self.body[-1].dirny = dy
+       
+ 
+    def draw(self, surface):
+        for i, c in enumerate(self.body):
+            if i ==0:
+                c.draw(surface, True)
+            else:
+                c.draw(surface)
+ 
+ 
+def drawGrid(width_, rows, surface):
+    in_size = width_ // rows
+ 
+    x = 0
+    y = 0
+    for l in range(rows):
+        x = x + in_size
+        y = y + in_size
+        if basic_set == "True":
+            pygame.draw.line(surface, (griddy[0],griddy[1],griddy[2]), (x,0),(x,width_))
+            pygame.draw.line(surface, (griddy[0],griddy[1],griddy[2]), (0,y),(width_,y))
+        else:
+            if rgb_choice == 'True':
+                pygame.draw.line(surface, (new_set_grid[0],new_set_grid[1],new_set_grid[2]), (x,0),(x,width_))
+                pygame.draw.line(surface, (new_set_grid[0],new_set_grid[1],new_set_grid[2]), (0,y),(width_,y))
+            if rgb_choice != 'True':
+                pygame.draw.line(surface, (d1_grid,d2_grid,d3_grid), (x,0),(x,width_))
+                pygame.draw.line(surface, (d1_grid,d2_grid,d3_grid), (0,y),(width_,y))
+ 
+def redrawWindow(surface):
+    global rows, width, reptile, snack, rgb_choice, basic_set
+    if basic_set == "True":
+        surface.fill((colour[0],colour[1],colour[2]))
+    else:
+        if rgb_choice == 'True':
+            surface.fill((new_set_fill[0],new_set_fill[1],new_set_fill[2]))
+        if rgb_choice != 'True':
+            surface.fill((d1,d2,d3))
+    reptile.draw(surface)
+    snack.draw(surface)
+    drawGrid(width,rows, surface)
+    pygame.display.update()
+ 
+ 
+def randomSnack(rows, item):
+ 
+    positions = item.body
+ 
+    while True:
+        x = random.randrange(rows)
+        y = random.randrange(rows)
+        if len(list(filter(lambda z:z.pos == (x,y), positions))) > 0:
+            continue
+        else:
+            break
+       
+    return (x,y)
+ 
+ 
+def message_box(subject, content):
+    root = tk.Tk()
+    root.attributes("-topmost", True)
+    root.withdraw()
+    messagebox.showinfo(subject, content)
+    try:
+        root.destroy()
+    except:
+        pass
+ 
+ 
+def main():
+    global width, rows, snack, reptile
+    width = width_1
+    rows = 20
+    win = pygame.display.set_mode((width, width))
+    reptile = snake((0,0,255), (10,10))
+    snack = cube(randomSnack(rows, reptile), color=(255,0,0))
+    flag = True
+ 
+    clock = pygame.time.Clock()
+   
+    while flag:
+        pygame.time.delay(50)
+        clock.tick(level * 3)
+        reptile.move()
+        if reptile.body[0].pos == snack.pos:
+            reptile.addCube()
+            snack = cube(randomSnack(rows, reptile), color=(255,0,0))
+ 
+        for x in range(len(reptile.body)):
+            if reptile.body[x].pos in list(map(lambda z:z.pos, reptile.body[x+1:])):
+                print('Score: ', len(reptile.body))
+                print("You crashed into yourself, it would be in your best interest to retry...")
+                message_box("L", "L")
+                reptile.reset((50,50))
+                break
+ 
+           
+        redrawWindow(win)
+ 
+       
+    pass
+
+
+main()
+
