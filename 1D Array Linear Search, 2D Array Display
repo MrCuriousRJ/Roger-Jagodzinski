@@ -1,0 +1,19 @@
+def two_d():
+    ages2D = [[16, 54, 12], [64, 32, 98], [45, 84, 78], [48, 59, 34]]
+    for row in ages2D:
+        for column in row:
+            print(column)
+
+def one_d():
+    ages1D = [16, 54, 12, 64, 32, 98, 45, 84, 78, 48, 59, 34]
+    target = int(input("Please enter your target age: "))
+    found = False
+    count = 0
+    while found == False and count < len(ages1D):
+        if target == ages1D[count]:
+            print(f"Your target age is in the list at {count}")
+            found = True
+        count += 1
+
+two_d()
+one_d()
