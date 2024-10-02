@@ -1,0 +1,40 @@
+# ------------------------------------------------
+# Global variables
+# ------------------------------------------------
+shelves = [["soda", "sweets", "crisps"],
+           ["corn", "peas", "beans"],
+           ["cereal", "oatmeal", "granola"]]
+
+# ------------------------------------------------
+# Main program
+# ------------------------------------------------
+print (shelves[1][1])
+print (shelves[2][0])
+print ("My favourites are " + shelves[0][2] +
+       " and " + shelves[2][1])
+
+print (shelves[1][1])
+print (shelves[2][0])
+
+prices = [[1.99, 0.99, 1.49],
+                 [0.49, 0.29, 0.79],
+                 [2.29, 0.79, 0.39]]
+
+def right_diag_down():
+    for i in range(len(prices)):
+        print(prices[i][i])
+
+def left_diag_down():
+    for i in range(len(prices)):
+        print(prices[i][len(prices) - i - 1])
+
+def right_diag_up():
+    for i in range(len(prices) - 1, -1, -1):
+        print(prices[i][i])
+
+def left_diag_down():
+    for i in range(len(prices) -1, -1, -1):
+        print(prices[i][len(prices) - i -1])
+    
+for i in range(3):
+    print(shelves[i][1])
