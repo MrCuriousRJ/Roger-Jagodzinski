@@ -1,0 +1,47 @@
+# ------------------------------------------------
+# Global variables
+# ------------------------------------------------
+# =====> Create an initialise a 2-dimensional
+#        table of integers.  The table should have
+#        six rows and four columns.  Use
+#        numbers up to 5 digits.
+
+matrix = [  [24, 1235, 15, 7],
+                    [13, 357, 47, 86],
+                    [7, 875, 356, 36],
+                    [759, 24, 4578, 4326],
+                    [764, 42, 246, 8],
+                    [247, 467, 3, 86] ]
+
+# Headings = Start, Second, Penultimate, End
+Headings = ["Start", "Second", "Penultimate", "End"]
+# =====> Create a variable for the total of each column
+total_start = 0
+total_second = 0
+total_penultimate = 0
+total_end = 0
+# ------------------------------------------------
+# Main program
+# ------------------------------------------------
+# =====> Create a layout for the headings
+heading_layout = "{:^11}¦{:^11}¦{:^11}¦{:^11}"
+# =====> Display suitable table headings
+print(heading_layout.format("Start", "Second", "Penultimate", "End"))
+# =====> Display a separator
+print("_" * 35)
+# =====> Create a layout for the numbers, if
+#        different to headings
+number_layout = "{:^11}¦{:^11}¦{:^11}¦{:^11}"
+# =====> Iterate over the table by row
+for row in matrix:
+        # =====> Display the data in the row using the format
+        print(number_layout.format(row[0], row[1], row[2], row[3]))
+        # =====> Keep running total for each column
+        total_start += row[1]
+        total_second += row[1]
+        total_penultimate += row[1]
+        total_end += row[1]
+# =====> Display a separator
+print("_" * 35)
+# =====> Display the totals
+print(number_layout.format(total_start, total_second, total_penultimate, total_end))
