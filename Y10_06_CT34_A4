@@ -1,0 +1,174 @@
+import turtle
+
+# Setup turtle screen
+screen = turtle.Screen()
+screen.title("House Drawing")
+screen.setup(width=600, height=600)
+
+# Create turtle object
+builder = turtle.Turtle()
+builder.speed(2)
+
+# Function to draw a rectangle
+def draw_rectangle(width, height, color):
+    builder.begin_fill()
+    builder.fillcolor(color)
+    for _ in range(2):
+        builder.forward(width)
+        builder.left(90)
+        builder.forward(height)
+        builder.left(90)
+    builder.end_fill()
+
+# Function to draw a square
+def draw_square(size, color):
+    draw_rectangle(size, size, color)
+
+# Function to draw a hexagon
+def draw_hexagon(size, color):
+    builder.begin_fill()
+    builder.fillcolor(color)
+    for _ in range(6):
+        builder.forward(size)
+        builder.left(60)
+    builder.end_fill()
+
+# Function to draw the roof (triangle)
+def draw_roof(size, color):
+    builder.begin_fill()
+    builder.fillcolor(color)
+##    for _ in range(3):
+##        builder.forward(size)
+##        builder.left(120)
+##    builder.end_fill()
+
+    builder.penup()
+    builder.setpos(90, 60)
+    builder.pendown()
+    builder.setpos(0, 150)
+    builder.setpos(-90, 60)
+
+    builder.end_fill()
+
+# Drawing the house
+def draw_house():
+    builder.penup()
+    builder.goto(-90, -80)
+    builder.pendown()
+
+    # Draw the base (house)
+    draw_rectangle(180, 140, "#fbe7a3")
+
+    # Draw the roof
+    draw_roof(200, "#fbe7a3")
+    
+    # Draw the grey doorsteps
+    builder.penup()
+    builder.goto(-30, -80)
+    builder.pendown()
+    draw_rectangle(60, 10, "grey")
+
+    builder.penup()
+    builder.goto(-20, -70)
+    builder.pendown()
+    draw_rectangle(40, 10, "grey")
+
+    # Draw the door
+    builder.penup()
+    builder.goto(-15, -60)
+    builder.pendown()
+    draw_rectangle(30, 50, "red")
+
+    # Draw hexagonal window on the door
+    builder.penup()
+    builder.goto(-5, -30)
+    builder.pendown()
+    draw_hexagon(10, "cyan")
+
+##    # Draw windows with blue panes
+##    for x, y in [(-70, -20), (30, -20), (-70, 30), (30, 30)]:
+##        builder.penup()
+##        builder.goto(x, y)
+##        builder.pendown()
+##      # Window border
+##        # Draw panes inside the window
+##        for dx, dy in [(-15, -15), (5, -15), (-15, 5), (5, 5)]:
+##            builder.penup()
+##            builder.goto(x + dx, y + dy)
+##            builder.pendown()
+##            draw_square(20, "cyan")
+
+    #
+##    frame_width = 20
+##    frame_height = 30
+##    pane_width = frame_width / 2
+##    pane_height = frame_height / 3
+##
+##    # Function to draw a single pane
+##    def draw_pane(x, y, width, height):
+##        builder.penup()
+##        builder.goto(-70, -10)
+##        builder.pendown()
+##        builder.begin_fill()
+##        for _ in range(2):
+##            builder.forward(width)
+##            builder.right(90)
+##            builder.forward(height)
+##            builder.right(90)
+##        builder.end_fill()
+##
+##    # Draw the 6 panes within the window frame
+##    start_x = -frame_width / 2
+##    start_y = frame_height / 2
+##
+##    for row in range(3):
+##        for col in range(2):
+##            x = start_x + col * pane_width
+##            y = start_y - row * pane_height
+##            draw_pane(x, y, pane_width, pane_height)
+        #
+
+    frame_width = 20
+    frame_height = 30
+    pane_width = frame_width / 2
+    pane_height = frame_height / 3
+
+    # Function to draw a single pane
+    def draw_pane(x, y, width, height):
+        builder.penup()
+        builder.goto(x, y)
+        builder.pendown()
+        builder.begin_fill()
+        for _ in range(2):
+            builder.forward(width)
+            builder.right(90)
+            builder.forward(height)
+            builder.right(90)
+        builder.end_fill()
+
+    # Function to draw the full window at a specified position
+    def draw_window_at(x_offset, y_offset):
+        # Starting position for the top-left of the window
+        start_x = x_offset - frame_width / 2
+        start_y = y_offset + frame_height / 2
+
+        # Draw the 6 panes within the window frame
+        for row in range(3):
+            for col in range(2):
+                x = start_x + col * pane_width
+                y = start_y - row * pane_height
+                draw_pane(x, y, pane_width, pane_height)
+
+    # Draw the window at any position, for example, (-100, 50)
+    draw_window_at(-70, -10)
+    draw_window_at(-70, 50)
+    draw_window_at(-10, 50)
+    #
+
+# Call function to draw the house
+draw_house()
+
+# Complete the drawing
+turtle.done()
+
+
