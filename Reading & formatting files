@@ -1,0 +1,19 @@
+LINEFEED = "\n"
+FILENAME = "Billionaires.txt"
+TITLES = ["Name", "Age", "Net Worth", "Height"]
+
+band = []
+count = 0
+
+title_layout = "{:^20}{:^5}{:^10}{:^5}"
+field_layout = "{:^20}{:>5}{:>10}{:>5}"
+print("=" * 45)
+print(title_layout.format(TITLES[0], TITLES[1], TITLES[2], TITLES[3]))
+fileid = open(FILENAME, "r")
+print("=" * 45)
+for line in fileid:
+    count += 1
+    line = line.strip(LINEFEED).split(",")
+    print(field_layout.format(line[0], line[1], line[2], line[3]))
+fileid.close()
+print("=" * 45)
