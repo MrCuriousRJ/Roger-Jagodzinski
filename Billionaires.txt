@@ -1,0 +1,3 @@
+Elon Musk, 53, 342, 1.88
+Mark Zuckerberg, 40, 216, 1.71
+Jeff Bezos, 61, 215, 1.71
